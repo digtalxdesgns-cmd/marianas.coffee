@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import CinematicOpening from "./CinematicOpening";
 import { localeOptions, translations, type Locale, type Translation } from "./translations";
 import { BUSINESS_TYPES } from "@/lib/forms/validation";
 
@@ -52,7 +53,7 @@ function Honeypot() {
   );
 }
 
-export default function Home() {
+export default function Home({ heroVariant = "product" }: { heroVariant?: "product" | "island" }) {
   const [locale, setLocale] = useState<Locale>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const [wholesaleSent, setWholesaleSent] = useState(false);
@@ -249,30 +250,43 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <p className="eyebrow light">{t.heroEyebrow}</p>
-          <h1>
-            {t.heroTitle[0]}
-            <br />
-            <span className="hero-title-word">
-              {t.heroTitle[1]}
-              <sup className="hero-trademark" aria-label="registered trademark">®</sup>
-            </span>
-          </h1>
-          <p className="hero-copy">{t.heroCopy}</p>
-          <div className="hero-actions">
-            <a className="button button-gold" href={shopUrl}>{t.shopCoffee} <span>→</span></a>
-            <a className="button button-gold hero-story-button" href="/our-story">{t.discoverStory} <span>→</span></a>
+      <CinematicOpening locale={locale}>
+        <section className={`hero hero-${heroVariant}`} id="top">
+          <div className="hero-shade" />
+          <div className="hero-content">
+            <p className="eyebrow light">{t.heroEyebrow}</p>
+            <h1>
+              {t.heroTitle[0]}
+              <br />
+              <span className="hero-title-word">
+                {t.heroTitle[1]}
+                <sup className="hero-trademark" aria-label="registered trademark">®</sup>
+              </span>
+            </h1>
+            <p className="hero-copy">{t.heroCopy}</p>
+            <div className="hero-actions">
+              <a className="button button-gold" href={shopUrl}>{t.shopCoffee} <span>→</span></a>
+              <a className="button button-gold hero-story-button" href="/our-story">{t.discoverStory} <span>→</span></a>
+            </div>
           </div>
-        </div>
-        <div className="hero-origin">
-          <span>{t.heroOrigin[0]}</span>
-          <span>{t.heroOrigin[1]}</span>
-          <strong>{t.heroOrigin[2]}</strong>
-        </div>
-      </section>
+          {heroVariant === "product" && (
+            <div className="cinematic-product-photo">
+              <Image
+                src={productImages[2].src}
+                alt={t.shop.products[2].name}
+                fill
+                preload
+                sizes="(max-width: 760px) 88vw, 45vw"
+              />
+            </div>
+          )}
+          <div className="hero-origin">
+            <span>{t.heroOrigin[0]}</span>
+            <span>{t.heroOrigin[1]}</span>
+            <strong>{t.heroOrigin[2]}</strong>
+          </div>
+        </section>
+      </CinematicOpening>
 
       <section className="intro-strip" aria-label="Brand values">
         {t.values.map((value, index) => (
